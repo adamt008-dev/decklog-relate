@@ -246,6 +246,7 @@ fieldset.wcap { min-inline-size: 0; border-top: 3px solid var(--rule); }
   .chip { padding-inline: .6rem; }
   .tabs a { flex-basis: calc(50% - 2px); }
   .wbar { position: static; }
+  .wrapup-console:focus-within .wbar { position: sticky; }
   .wbar button, .wsum { flex-basis: 100%; }
   .row.nowrap { flex-wrap: wrap; }
   .row.nowrap input { flex-basis: 12rem !important; }

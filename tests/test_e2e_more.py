@@ -437,6 +437,49 @@ def test_review_cards_are_two_columns_on_desktop_and_nothing_scrolls_sideways_on
     assert not errors, errors
 
 
+def test_wrapup_button_stays_tappable_with_a_keyboard_sized_viewport(server):
+    base, app = server
+    with pw.sync_playwright() as p:
+        browser = launch(p)
+        ctx = new_ctx(browser, 384, 693)
+        api_login(ctx, base, "tech-rosa")
+        vid = "v-keyboard-wrapup"
+        api_post(ctx, base, "tech-rosa", "/api/visits",
+                 {"id": vid, "location_id": LOC, "purpose": "Keyboard layout"})
+        for number in range(4):
+            response = ctx.request.post(
+                base + "/api/captures", headers={"X-DeckLog-User": "tech-rosa"},
+                multipart={"id": f"c-keyboard-{number}", "visit_id": vid, "kind": "note",
+                           "text": f"Private observation {number}"},
+            )
+            assert response.ok, response.text()
+
+        page = ctx.new_page()
+        page.goto(f"{base}/#/wrapup/{vid}")
+        first = page.locator('[data-card="c-keyboard-0"]')
+        first.locator('input[name="share"]').check()
+        wording = first.locator("textarea")
+        edited = "The display worked after the update."
+        wording.fill(edited)
+
+        # A desktop browser can exercise the reduced layout height, while the physical
+        # Android retest covers the native keyboard and visual viewport behavior.
+        page.set_viewport_size({"width": 384, "height": 383})
+        wording.evaluate("field => field.scrollIntoView({block: 'center'})")
+        pw.expect(wording).to_be_focused()
+        finish = page.get_by_role("button", name="Finish visit and send shared items for review")
+        bounds = finish.bounding_box()
+        assert bounds is not None
+        assert 0 <= bounds["y"] and bounds["y"] + bounds["height"] <= 383, bounds
+
+        # Use the visible coordinates to catch an overlay or an off-screen action.
+        page.mouse.click(bounds["x"] + bounds["width"] / 2, bounds["y"] + bounds["height"] / 2)
+        pw.expect(page.get_by_text("Wrapped up", exact=False).first).to_be_visible()
+        shared = until(lambda: sources_of(app, vid), what="wrap-up reached review")
+        assert [(item["cid"], item["text"]) for item in shared] == [("c-keyboard-0", edited)]
+        browser.close()
+
+
 @pytest.mark.parametrize("width,height,text_size", [(390, 844, 100), (375, 812, 200), (1280, 800, 100)])
 def test_save_notice_avoids_header_and_focused_capture_action(server, width, height, text_size):
     base, _ = server

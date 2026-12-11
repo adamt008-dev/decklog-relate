@@ -108,7 +108,7 @@ python3 -m venv .venv
 .venv/bin/python eval/run_answer_key.py
 ```
 
-* `pytest` runs 96 tests: the seed and brief slice, the API workflow and permissions, sign-in and sessions, the review-fix and open-issue regressions, the 20-case answer key, and 15 real-browser cases (offline flow, capture recovery and atomic saves, discard, queued recording delete, push-to-talk with a fake microphone, wrap-up on a second device, share again, reviewer drafts, layout and large-text save feedback; they use installed Microsoft Edge or Chrome through Playwright and skip if neither is found; `.venv\Scripts\python -m pytest -rs` shows whether it was skipped).
+* `pytest` runs 97 tests: the seed and brief slice, the API workflow and permissions, sign-in and sessions, the review-fix and open-issue regressions, the 20-case answer key, and 16 real-browser cases (offline flow, capture recovery and atomic saves, discard, queued recording delete, push-to-talk with a fake microphone, wrap-up on a second device, share again, reviewer drafts, keyboard-visible wrap-up, layout and large-text save feedback; they use installed Microsoft Edge or Chrome through Playwright and skip if neither is found; `.venv\Scripts\python -m pytest -rs` shows whether it was skipped).
 * `eval\run_answer_key.py` scores 20 cases (6 lookups, 6 relationship queries, 8 traps) across both domains and writes [eval/RESULTS.md](eval/RESULTS.md). Current result: **20/20**.
 
 ### Inspect the graph
@@ -154,7 +154,7 @@ I directed the architecture and interface design. Anthropic Claude helped me wri
 
 ## Known limits
 
-* Tested on one physical Samsung SM-S938U (Android 17, Chrome 158). A saved brief and queued note survived an airplane-mode reload. After reconnecting, the note synced once and appeared in the next crew’s brief after approval. Rear-camera capture and microphone recording, replay and private sync passed. In portrait, the on-screen keyboard partially covers the wrap-up button while typing. Dismiss the keyboard to see the full button. [Handset test results](BUILD_STATUS.md#physical-android-handset)
+* Tested on one physical Samsung SM-S938U (Android 17, Chrome 158). A saved brief and queued note survived an airplane-mode reload. After reconnecting, the note synced once and appeared in the next crew’s brief after approval. Rear-camera capture and microphone recording, replay and private sync passed. With the portrait keyboard open, the full Finish button stayed visible while editing. A single tap sent both edited notes for review. [Handset test results](BUILD_STATUS.md#physical-android-handset)
 * Upload while the browser is closed (background sync) is not implemented. Queued items send when the app is open and online.
 * Single-process server by design (Relate's Python connection is owned by one thread).
 * Demo mode publishes one shared password for synthetic accounts on purpose, so judges can try the app. Do not run `--demo-login` on a network you do not control, and do not put real people or data in it. Outside demo mode, accounts exist only when an operator sets a password.

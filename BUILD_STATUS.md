@@ -34,16 +34,16 @@ The full test command was `.venv\Scripts\python -m pytest -q -ra --tb=short`. Th
 
 ## Physical Android handset
 
-On December 11, 2026, I tested release `ae0fecb` on a Samsung SM-S938U running Android 17 and Chrome 158.0.8127.107. The phone used its own Chrome, a USB connection to a loopback server and a disposable copy of the seeded store.
+On December 11, 2026, I tested the field workflow and media on release `ae0fecb`, then retested the wrap-up keyboard fix on the same Samsung SM-S938U running Android 17 and Chrome 158.0.8127.107. The phone used its own Chrome, a USB connection to a loopback server and a disposable copy of the seeded store.
 
 | Check | Observed result |
 |---|---|
 | Offline and reconnect | With Android airplane mode on and the USB server route removed, a fresh API request failed. Harbor Light’s saved brief and CS-07 opened after reload. A typed note survived a second offline reload with the same queued IDs. After reconnecting and reloading twice, the server showed one visit and one note with the original capture ID. |
 | Review and evidence | Ines approved the shared rewrite as HL-10. Malik’s brief showed it, retained HL-04 as superseded and displayed the live CS-07 path to the correct console. The private wording stayed out of the review and coworker screens. |
 | Camera, microphone and privacy | Android’s native rear camera returned a JPEG. Chrome granted one-time microphone access and a two-second hold produced a playable voice memo. Both saved with media on the server. The author could fetch both files, while another technician received 404 for each. |
-| Portrait keyboard | At 384 CSS pixels wide, the focused wrap-up field stayed visible with the keyboard open. The keyboard partially obscured the finish button. Dismissing it made the whole button visible. |
+| Portrait keyboard | In the original layout, the keyboard obscured the Finish button. After the fix, at 384 CSS pixels wide with 383 pixels of usable height, the focused field and the entire 66-pixel button were visible while editing the first and fourth notes. I tapped Finish with the keyboard open. The server received exactly the two edited notes for review. |
 
-Only functional results are published. The handset photo and voice memo stay in the private test environment.
+The keyboard regression also runs in the automated browser suite using the reduced layout height. Only functional results are published. The handset photo and voice memo stay in the private test environment.
 
 ## Exact commands
 

@@ -43,7 +43,9 @@ A service worker keeps the browser app available offline. IndexedDB saves each c
 
 An interrupted save once left a photo on the device with no queued upload, while the screen said it had synced. I changed the save transaction and added recovery for existing records. In the browser regression, the original photo synced exactly once. In another recorded check, two edited observations from a three-capture visit reached review. The private recording and unchecked photo stayed private, and the approved PDF cited both observations.
 
-The verified candidate passed 96 automated tests, including 15 real-browser cases, and all 20 graph answer-key cases. Each of the ten seeded field locations exported to a single Letter page. These results use synthetic records. The physical handset trial is still pending.
+The verified candidate passed 96 automated tests, including 15 real-browser cases, and all 20 graph answer-key cases. Each of the ten seeded field locations exported to a single Letter page. These results use synthetic records.
+
+I tested DeckLog on a Samsung SM-S938U running Android 17 and Chrome 158. In airplane mode, with the USB route to the server disconnected, I reopened a saved brief and captured a note. It survived an offline reload and synced exactly once after reconnection. I approved its shared wording and followed the citation on the phone. I also captured a rear-camera photo and recorded and replayed a voice memo. Both stayed private. In portrait, the on-screen keyboard partially covered the wrap-up button until I dismissed it.
 
 ### What I learned and what’s next
 

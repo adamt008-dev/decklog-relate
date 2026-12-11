@@ -154,7 +154,7 @@ I directed the architecture and interface design. Anthropic Claude helped me wri
 
 ## Known limits
 
-* Physical handset checks (camera capture, microphone permission, airplane-mode reload on Android) are still pending. Desktop Edge was tested with offline emulation.
+* Tested on one physical Samsung SM-S938U (Android 17, Chrome 158). A saved brief and queued note survived an airplane-mode reload. After reconnecting, the note synced once and appeared in the next crew’s brief after approval. Rear-camera capture and microphone recording, replay and private sync passed. In portrait, the on-screen keyboard partially covers the wrap-up button while typing. Dismiss the keyboard to see the full button. [Handset test results](BUILD_STATUS.md#physical-android-handset)
 * Upload while the browser is closed (background sync) is not implemented. Queued items send when the app is open and online.
 * Single-process server by design (Relate's Python connection is owned by one thread).
 * Demo mode publishes one shared password for synthetic accounts on purpose, so judges can try the app. Do not run `--demo-login` on a network you do not control, and do not put real people or data in it. Outside demo mode, accounts exist only when an operator sets a password.

@@ -32,7 +32,18 @@ Branch `codex/switchboard-field-trial`. Application commit `094c5c0` combines th
 
 The full test command was `.venv\Scripts\python -m pytest -q -ra --tb=short`. The standalone scoring command was `.venv\Scripts\python eval\run_answer_key.py`. Both can be rerun from this worktree after `.\setup.ps1 -Dev`.
 
-The December 10 field trial covers real camera and microphone hardware, gloves and glare, the handset keyboard, whether Rosa can predict the shared content, and whether a fresh reader can trace the printed citation.
+## Physical Android handset
+
+On December 11, 2026, I tested release `ae0fecb` on a Samsung SM-S938U running Android 17 and Chrome 158.0.8127.107. The phone used its own Chrome, a USB connection to a loopback server and a disposable copy of the seeded store.
+
+| Check | Observed result |
+|---|---|
+| Offline and reconnect | With Android airplane mode on and the USB server route removed, a fresh API request failed. Harbor Light’s saved brief and CS-07 opened after reload. A typed note survived a second offline reload with the same queued IDs. After reconnecting and reloading twice, the server showed one visit and one note with the original capture ID. |
+| Review and evidence | Ines approved the shared rewrite as HL-10. Malik’s brief showed it, retained HL-04 as superseded and displayed the live CS-07 path to the correct console. The private wording stayed out of the review and coworker screens. |
+| Camera, microphone and privacy | Android’s native rear camera returned a JPEG. Chrome granted one-time microphone access and a two-second hold produced a playable voice memo. Both saved with media on the server. The author could fetch both files, while another technician received 404 for each. |
+| Portrait keyboard | At 384 CSS pixels wide, the focused wrap-up field stayed visible with the keyboard open. The keyboard partially obscured the finish button. Dismissing it made the whole button visible. |
+
+Only functional results are published. The handset photo and voice memo stay in the private test environment.
 
 ## Exact commands
 
@@ -48,5 +59,5 @@ On macOS or Linux use `.venv/bin/python` in place of `.venv\Scripts\python` (see
 
 ## Pending
 
-* Physical Android handset: real camera and file picker, real microphone and hold gesture, on-screen keyboard over the wrap-up bar, safe-area insets, airplane-mode reload. Desktop Edge was tested with offline emulation and a simulated microphone. Steps are in the [README phone check](README.md#phone-check-android-over-usb-no-public-hosting).
+* Other handset and browser combinations, a gallery-library selection, display-cutout variations, gloves and glare, and an uncoached field trial remain unverified. Repeat the [phone check](README.md#phone-check-android-over-usb-no-public-hosting) to evaluate another device.
 * Not built: background sync while the browser is closed, password reset or self-service account creation (operator command only). Sign-in rate limits are in memory and reset on restart.

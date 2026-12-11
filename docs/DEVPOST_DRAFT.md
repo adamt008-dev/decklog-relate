@@ -19,7 +19,7 @@ Use the [project thumbnail](img/devpost-thumbnail.png). The diagram shows why Co
 | Devpost field | Link |
 |---|---|
 | Code repository / Try it out | [DeckLog Relate on GitHub](https://github.com/adamt008-dev/decklog-relate) |
-| Video demo link | [Watch the 74-second captioned demo on YouTube](https://www.youtube.com/watch?v=fa5RrHKLXfM) |
+| Video demo link | [Earlier caption-only YouTube cut](https://www.youtube.com/watch?v=fa5RrHKLXfM). Replace this URL with the narrated YouTube upload before submitting. [Download the narrated film](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) |
 
 ## Project story
 
@@ -55,7 +55,7 @@ Next we want to see whether a technician using a physical handset can predict ex
 
 We built DeckLog Relate during the contest. We adapted the offline queue algorithm from Adam’s earlier DeckLog app (`app/outbox.js`, commit `d4cf1eeb`). Its saved-brief idea, several screens and privacy test scenarios informed the workflow. The README identifies each reused piece. An earlier contest build supplied the initial graph store code, seed logic, fixtures and graph contract.
 
-Adam directed the project and selected the interface design. Anthropic Claude helped write most of the code, synthetic fixtures and documentation. OpenAI ImageGen supplied the design reference. OpenAI Codex implemented the interface, repaired offline capture and reviewer drafts, verified the combined build, and helped produce the demo and submission materials. All locations, field records and the generated equipment-label image are synthetic. The submission film uses our own app capture, exported PDF and on-screen captions. Bundled interface fonts and icons are credited in the repository. The running app uses typed transcripts for voice notes and has no runtime AI dependency.
+Adam directed the project and selected the interface design. Anthropic Claude helped write most of the code, synthetic fixtures and documentation. OpenAI ImageGen supplied the design reference. OpenAI Codex implemented the interface, repaired offline capture and reviewer drafts, verified the combined build, and helped produce the demo and submission materials. All locations, field records and the generated equipment-label image are synthetic. The submission film uses our own app capture, exported PDF and synchronized on-screen captions. We generated the narration locally with Kokoro-82M v1.0 using its stock British English voice, Emma. Bundled interface fonts and icons are credited in the repository. The running app uses typed transcripts for voice notes and has no runtime AI dependency.
 
 ## Built with
 
@@ -65,7 +65,7 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 | Field | Asset | Caption or description |
 |---|---|---|
-| Video | [YouTube video](https://www.youtube.com/watch?v=fa5RrHKLXfM) · [Source MP4](../demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
+| Video | [Narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Earlier caption-only cut on YouTube](https://www.youtube.com/watch?v=fa5RrHKLXfM) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
 | Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The next crew opens Harbor Light’s brief to see its approved findings and the sources behind them. |
 | Screenshot 2 | [Why CS-07 is related](img/related-path-phone.png) | Two ships have separate Navcon M7 consoles. The shared model connects Coral Spire’s approved finding to Harbor Light. |
 | Screenshot 3 | [Review queue](img/review-queue-desktop.png) | The reviewer sees the proposed wording, the advice it would replace and the evidence before deciding. |

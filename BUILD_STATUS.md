@@ -2,7 +2,7 @@
 
 ## Submission readiness
 
-Prepared December 10, 2026. The source is the Switchboard field-trial build, application revision `094c5c0`. The persistent [synthetic Relate store](demo/decklog-demo.rl) travels with the code. The [submission film](demo/decklog-field-handoff.mp4) is a 74-second, captioned screen recording in 1080p. It follows a single seeded visit through approval and the resulting one-page PDF. The entrant can use the [completed Devpost copy and media list](docs/DEVPOST_DRAFT.md) to fill the form.
+Prepared December 10, 2026. The source is the Switchboard field-trial build, application revision `094c5c0`. The persistent [synthetic Relate store](demo/decklog-demo.rl) travels with the code. The [submission film](demo/decklog-field-handoff.mp4) is a 74-second screen recording in 1080p with British English narration and synchronized on-screen captions. It follows a single seeded visit through approval and the resulting one-page PDF. The entrant can use the [completed Devpost copy and media list](docs/DEVPOST_DRAFT.md) to fill the form.
 
 | Judging criterion | Points | Where a judge can see it |
 |---|---:|---|
@@ -14,7 +14,7 @@ Prepared December 10, 2026. The source is the Switchboard field-trial build, app
 
 These are the judging weights. The organizers award the scores. [Judging criteria and entry requirements](https://relate.devpost.com/rules)
 
-**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. YouTube hosts the captioned 74-second film as unlisted, viewable by link and embeddable. Final Devpost submission is reserved for the entrant. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Watch the demo](https://www.youtube.com/watch?v=fa5RrHKLXfM)
+**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Emma, the stock British English voice from Kokoro-82M v1.0, explains each step. The earlier caption-only cut remains on YouTube as an unlisted, embeddable video. Adam retains final Devpost submission. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Earlier YouTube cut](https://www.youtube.com/watch?v=fa5RrHKLXfM)
 
 ## Switchboard field-trial candidate · December 9, 2026
 

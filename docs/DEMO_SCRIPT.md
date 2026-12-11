@@ -1,8 +1,21 @@
-# 90-second walkthrough
+# Submission film and demo script
 
-[Watch the 74-second DeckLog Relate demo](../demo/decklog-field-handoff.mp4). The captioned submission film follows Rosa’s offline visit, Ines’s approval and the cited one-page brief.
+The 74-second film follows Rosa’s offline visit aboard Harbor Light, Ines’s review and the brief the next crew takes aboard. The browser used a disposable copy of the synthetic store. The PDF came from that visit and was checked for both HL-10 and CS-07. [Download the narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4)
 
-For this recording, the browser used a disposable copy of the synthetic store. The final PDF was exported from that same visit and checked for the new source HL-10 and supporting source CS-07 before editing. This keeps the capture, decision and document consistent across cuts. For publication, the existing on-screen captions carry the story across all eight chapters. The upload copies the original H.264 picture stream. The private edit used the Microsoft Mark system voice for narration. The publication export contains one video stream and uses no soundtrack.
+We generated the narration locally with Kokoro-82M v1.0 and its stock British English voice, Emma (`bf_emma`). The captions follow the spoken lines. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Voice catalogue](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
+
+| Scene start | Narration |
+|---|---|
+| 0:00 | Rosa’s checking the bridge console on Harbor Light. The last crew left a workaround. Does it still apply? |
+| 0:09.5 | Then she loses signal. After the update, the charts synced on their own three starts in a row. Rosa saves a note and a photo on her phone. |
+| 0:19.5 | At wrap-up, Rosa picks what the next crew needs. She shares the observation and keeps the photo private. |
+| 0:28.5 | When she’s back online, the visit syncs. Only the wording Rosa chose goes to review. |
+| 0:36 | Ines checks Rosa’s correction against the old advice to restart the service. She reads the supporting evidence, then approves the change. |
+| 0:46.6 | Now Harbor Light’s brief cites Rosa’s finding as HL-10. The old restart advice moves into history. |
+| 0:54.9 | Why does a note from Coral Spire show up here? Relate traces both ships to the same Navcon M7 console model. That’s the link to source CS-07. |
+| 1:05.8 | The next crew can take this one-page brief aboard. Each finding comes with a date and a source they can check. |
+
+## 90-second live walkthrough
 
 Setup before recording: stop the server if it is running, run `.venv\Scripts\python -m decklog.cli reset` (it moves the data folder, which fails while the server holds the store open), then start with `.\run.ps1` so the store is fresh (it starts in demo mode: the sign-in screen lists the personas and shows the shared demo password, which is stored in `demo\demo-credentials.json`; `-NoDemoLogin` hides the list and needs passwords set with `decklog.cli set-password`). Optional pre-roll: `.venv\Scripts\python -m decklog.cli inspect` prints the graph proof queries. Browser at phone width (DevTools device toolbar, 390 × 844) for the technician; a normal window for the reviewer. Target: about 90 seconds, under 2 minutes with the optional offline insert.
 

@@ -2,7 +2,7 @@
 
 The 74-second film follows Rosa’s offline visit aboard Harbor Light, Ines’s review and the brief the next crew takes aboard. The browser used a disposable copy of the synthetic store. The PDF came from that visit and was checked for both HL-10 and CS-07. [Download the narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4)
 
-Adam generated the narration in HeyGen Creative Studio using a clone of his own voice. The captions follow the new recording.
+I generated the narration in HeyGen Creative Studio using a clone of my own voice. The captions follow my narration. At 0:52 the brief labels its existing photo "Previously shared (HL-08)." At 1:03 the live diagram shows f-CS-07 pointing to console CS-CON-1 through CONCERNS and to source CS-07 through EVIDENCED_BY.
 
 | Scene start | Narration |
 |---|---|

@@ -1,3 +1,9 @@
+/*
+I built DeckLog Relate as a solo project during the Relate by Neo4j Hackathon. The idea of capturing field notes offline and turning them into searchable, cited briefs, along with the local-first outbox pattern, came from my earlier personal note-taking idea. I designed and built the entire application for this hackathon, including the Relate graph model, Python/FastAPI backend, IndexedDB offline outbox, Switchboard UI, fixtures, and tests.
+
+I directed the architecture and interface design. Anthropic Claude helped me write most of the code, synthetic fixtures, and documentation. I used OpenAI ImageGen for a visual design reference. OpenAI Codex helped me implement the Switchboard interface, harden offline capture and reviewer drafts, verify the build, and edit the demo. I recorded the demo in my app with synthetic data, exported its PDF, and used HeyGen Creative Studio to narrate it with a clone of my own voice. The running app has no runtime AI dependency. I use typed transcripts for voice notes.
+*/
+
 // Durable field outbox in IndexedDB.
 //
 // Local first: every visit, capture and wrap-up is written to IndexedDB, together

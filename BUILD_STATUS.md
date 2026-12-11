@@ -2,7 +2,7 @@
 
 ## Submission readiness
 
-Prepared December 10, 2026. The source is the Switchboard field-trial build, application revision `094c5c0`. The persistent [synthetic Relate store](demo/decklog-demo.rl) travels with the code. The [submission film](demo/decklog-field-handoff.mp4) is a 74-second screen recording in 1080p with narration generated from Adam Tucker’s voice clone and synchronized on-screen captions. It follows a single seeded visit through approval and the resulting one-page PDF. The entrant can use the [completed Devpost copy and media list](docs/DEVPOST_DRAFT.md) to fill the form.
+Updated December 11, 2026. The persistent [synthetic Relate store](demo/decklog-demo.rl) travels with the code. The [submission film](demo/decklog-field-handoff.mp4) is a 74-second screen recording in 1080p with narration generated from my own voice clone and synchronized on-screen captions. It follows a single seeded visit through approval and the resulting one-page PDF. I keep the [Devpost story and media list](docs/DEVPOST_DRAFT.md) with the project.
 
 | Judging criterion | Points | Where a judge can see it |
 |---|---:|---|
@@ -14,7 +14,7 @@ Prepared December 10, 2026. The source is the Switchboard field-trial build, app
 
 These are the judging weights. The organizers award the scores. [Judging criteria and entry requirements](https://relate.devpost.com/rules)
 
-**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Adam Tucker’s HeyGen voice clone narrates each step. The demo is also on YouTube at https://www.youtube.com/watch?v=6eqXNOyR47o. I make the final Devpost submission myself. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [YouTube demo](https://www.youtube.com/watch?v=6eqXNOyR47o)
+**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. I narrated the demo using a HeyGen clone of my own voice. The demo is also on YouTube at https://www.youtube.com/watch?v=C_WI2KkoH-g. I make the final Devpost submission myself. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [YouTube demo](https://www.youtube.com/watch?v=C_WI2KkoH-g)
 
 ## Switchboard field-trial candidate · December 9, 2026
 

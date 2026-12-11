@@ -19,7 +19,7 @@ Use the [project thumbnail](img/devpost-thumbnail.png). The diagram shows why Co
 | Devpost field | Link |
 |---|---|
 | Code repository / Try it out | [DeckLog Relate on GitHub](https://github.com/adamt008-dev/decklog-relate) |
-| Video demo link | https://www.youtube.com/watch?v=6eqXNOyR47o |
+| Video demo link | https://www.youtube.com/watch?v=C_WI2KkoH-g |
 
 ## Project story
 
@@ -53,9 +53,9 @@ Next I want to see whether a technician using a physical handset can predict exa
 
 ### Origin, tools and AI assistance
 
-I built DeckLog Relate from scratch as a solo project during the Relate by Neo4j Hackathon. Only the high-level idea of capturing offline field notes and turning them into searchable, cited briefs came from an earlier personal note-taking concept, which I redesigned around Relate’s embedded graph to connect approved observations across locations by shared equipment model. All code, graph schemas, fixtures, tests, and UI in this repository were written for this hackathon.
+I built DeckLog Relate as a solo project during the Relate by Neo4j Hackathon. The idea of capturing field notes offline and turning them into searchable, cited briefs, along with the local-first outbox pattern, came from my earlier personal note-taking idea. I designed and built the entire application for this hackathon, including the Relate graph model, Python/FastAPI backend, IndexedDB offline outbox, Switchboard UI, fixtures, and tests.
 
-I directed the project, architecture, and interface design. Anthropic Claude helped write most of the code, synthetic fixtures, and documentation. OpenAI ImageGen supplied a visual design reference. OpenAI Codex helped implement the Switchboard interface, harden offline capture and reviewer-draft handling, verify the build, and prepare the demo materials. All data and the generated equipment-label image are synthetic. The demo video uses my own app capture, exported PDF, and on-screen captions; I generated the narration using a HeyGen clone of my own voice. Bundled fonts and icons are credited in `web/static/asset-licenses.txt`. The running app uses typed transcripts and has no runtime AI dependency.
+I directed the architecture and interface design. Anthropic Claude helped me write most of the code, synthetic fixtures, and documentation. I used OpenAI ImageGen for a visual design reference. OpenAI Codex helped me implement the Switchboard interface, harden offline capture and reviewer drafts, verify the build, and edit the demo. I recorded the demo in my app with synthetic data, exported its PDF, and used HeyGen Creative Studio to narrate it with a clone of my own voice. The running app has no runtime AI dependency. I use typed transcripts for voice notes.
 
 ## Built with
 
@@ -65,11 +65,11 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 | Field | Asset | Caption or description |
 |---|---|---|
-| Video | [YouTube demo](https://www.youtube.com/watch?v=6eqXNOyR47o) (paste `https://www.youtube.com/watch?v=6eqXNOyR47o` into Devpost) · [Narrated MP4 download](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
-| Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The next crew opens Harbor Light’s brief to see its approved findings and the sources behind them. |
+| Video | [YouTube demo](https://www.youtube.com/watch?v=C_WI2KkoH-g) (paste `https://www.youtube.com/watch?v=C_WI2KkoH-g` into Devpost) · [Narrated MP4 download](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
+| Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The Mission Brief shows the crew which findings are known at this location and which came from related equipment. |
 | Screenshot 2 | [Why CS-07 is related](img/related-path-phone.png) | Two ships have separate Navcon M7 consoles. The shared model connects Coral Spire’s approved finding to Harbor Light. |
-| Screenshot 3 | [Review queue](img/review-queue-desktop.png) | The reviewer sees the proposed wording, the advice it would replace and the evidence before deciding. |
-| Screenshot 4 | [Alder Ridge Mission Brief](img/alder-ridge-brief-phone.png) | The same graph also connects cell sites through the installed TeleView T4 display. |
+| Screenshot 3 | [Review queue](img/review-queue-desktop.png) | Ines sees the proposed correction, the advice it would replace and the supporting evidence before deciding. |
+| Screenshot 4 | [Alder Ridge Mission Brief](img/alder-ridge-brief-phone.png) | Field crews can use the same Mission Brief at a cell site, with findings and sources tied to the installed equipment. |
 
 ## Before clicking Submit
 

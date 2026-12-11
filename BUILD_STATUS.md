@@ -14,7 +14,7 @@ Prepared December 10, 2026. The source is the Switchboard field-trial build, app
 
 These are the judging weights. The organizers award the scores. [Judging criteria and entry requirements](https://relate.devpost.com/rules)
 
-**Publication status at preparation.** The deliverables are prepared locally. Confirm the public GitHub URL and required `relate` topic, a publicly watchable video URL and the Devpost submission receipt at publication. The participant’s eligibility, team details, rights and entry declarations are for the entrant to confirm. Handset observations remain open in the field-trial record below.
+**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. YouTube hosts the captioned 74-second film as unlisted, viewable by link and embeddable. Final Devpost submission is reserved for the entrant. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Watch the demo](https://www.youtube.com/watch?v=fa5RrHKLXfM)
 
 ## Switchboard field-trial candidate · December 9, 2026
 

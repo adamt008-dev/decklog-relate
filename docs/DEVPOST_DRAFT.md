@@ -14,6 +14,13 @@ Field crews capture notes offline. Relate connects approved fixes across ships a
 
 Use the [project thumbnail](img/devpost-thumbnail.png). The diagram shows why Coral Spire’s finding appears in Harbor Light’s brief.
 
+## Submission links
+
+| Devpost field | Link |
+|---|---|
+| Code repository / Try it out | [DeckLog Relate on GitHub](https://github.com/adamt008-dev/decklog-relate) |
+| Video demo link | [Watch the 74-second captioned demo on YouTube](https://www.youtube.com/watch?v=fa5RrHKLXfM) |
+
 ## Project story
 
 ### Inspiration
@@ -58,7 +65,7 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 | Field | Asset | Caption or description |
 |---|---|---|
-| Video | [Captioned demo for upload](../demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
+| Video | [YouTube video](https://www.youtube.com/watch?v=fa5RrHKLXfM) · [Source MP4](../demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
 | Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The next crew opens Harbor Light’s brief to see its approved findings and the sources behind them. |
 | Screenshot 2 | [Why CS-07 is related](img/related-path-phone.png) | Two ships have separate Navcon M7 consoles. The shared model connects Coral Spire’s approved finding to Harbor Light. |
 | Screenshot 3 | [Review queue](img/review-queue-desktop.png) | The reviewer sees the proposed wording, the advice it would replace and the evidence before deciding. |
@@ -66,11 +73,9 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 ## Before clicking Submit
 
-1. Register or sign in to the Relate by Neo4j Hackathon. Confirm the actual entrant or team members, personal eligibility, and rights to enter the work. Complete any account-specific questions shown in the form.
-2. Publish the prepared source package as the repository’s default branch. Set visibility to **Public**. Add the required GitHub topic `relate`. The organizers also suggest `relate-neo4j-hackathon`. Keep the repo public and tagged through judging and the winner announcement.
-3. Paste the public repository’s HTTPS URL into the code repository field and **Try it out**. Its README includes setup, the persistent store and a guided graph query.
-4. Upload the captioned MP4 to YouTube or Vimeo with embedding enabled and no login or payment required to watch. Paste its watch URL into **Video demo link**. Use the thumbnail and screenshots above for the project gallery.
-5. Open the repository and the embedded video while signed out. Check that the default branch shows the judge README and `demo/decklog-demo.rl`, the video plays with readable captions, and the gallery renders.
-6. Review the disclosure and entry terms, submit by **Friday, December 11, 2026 at 9:00 p.m. Eastern**, and save the Devpost confirmation or project URL.
+1. Open **My projects** for the Relate by Neo4j Hackathon and confirm the entrant or team details.
+2. Use the two [submission links](#submission-links) in the repository and video fields. The public repository carries the required `relate` topic. Keep it public and tagged through the winner announcement.
+3. Add the thumbnail and screenshots above, preview the embedded film, and check the story and disclosures.
+4. Review the entry terms and submit by **Friday, December 11, 2026 at 9:00 p.m. Eastern**. Save the Devpost confirmation or project URL.
 
 The [event checklist](https://relate.devpost.com/), [official rules](https://relate.devpost.com/rules) and [Devpost form guide](https://help.devpost.com/article/126-know-your-submission-steps) describe the submission and judging requirements. The local mapping from criteria to artifacts is in the [build record](../BUILD_STATUS.md#submission-readiness).

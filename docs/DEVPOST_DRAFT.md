@@ -19,7 +19,7 @@ Use the [project thumbnail](img/devpost-thumbnail.png). The diagram shows why Co
 | Devpost field | Link |
 |---|---|
 | Code repository / Try it out | [DeckLog Relate on GitHub](https://github.com/adamt008-dev/decklog-relate) |
-| Video demo link | https://youtu.be/fa5RrHKLXfM |
+| Video demo link | https://www.youtube.com/watch?v=zm6h9LHSGVw |
 
 ## Project story
 
@@ -55,7 +55,7 @@ Next I want to see whether a technician using a physical handset can predict exa
 
 I built DeckLog Relate from scratch as a solo project during the Relate by Neo4j Hackathon. Only the high-level idea of capturing offline field notes and turning them into searchable, cited briefs came from an earlier personal note-taking concept, which I redesigned around Relate’s embedded graph to connect approved observations across locations by shared equipment model. All code, graph schemas, fixtures, tests, and UI in this repository were written for this hackathon.
 
-I directed the project, architecture, and interface design. Anthropic Claude helped write most of the code, synthetic fixtures, and documentation. OpenAI ImageGen supplied a visual design reference. OpenAI Codex helped implement the Switchboard interface, harden offline capture and reviewer-draft handling, verify the build, and prepare the demo materials. All data and the generated equipment-label image are synthetic. The demo video uses my own app capture, exported PDF, and on-screen captions; the narrated download version uses narration I generated locally with Kokoro-82M v1.0 (stock British English voice, Emma). Bundled fonts and icons are credited in `web/static/asset-licenses.txt`. The running app uses typed transcripts and has no runtime AI dependency.
+I directed the project, architecture, and interface design. Anthropic Claude helped write most of the code, synthetic fixtures, and documentation. OpenAI ImageGen supplied a visual design reference. OpenAI Codex helped implement the Switchboard interface, harden offline capture and reviewer-draft handling, verify the build, and prepare the demo materials. All data and the generated equipment-label image are synthetic. The demo video uses my own app capture, exported PDF, and on-screen captions; the narrated film uses audio I generated locally with Kokoro-82M v1.0 (stock British English voice, Emma). Bundled fonts and icons are credited in `web/static/asset-licenses.txt`. The running app uses typed transcripts and has no runtime AI dependency.
 
 ## Built with
 
@@ -65,7 +65,7 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 | Field | Asset | Caption or description |
 |---|---|---|
-| Video | [YouTube demo](https://youtu.be/fa5RrHKLXfM) (paste `https://youtu.be/fa5RrHKLXfM` into Devpost) · [Narrated MP4 download](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
+| Video | [YouTube demo](https://www.youtube.com/watch?v=zm6h9LHSGVw) (paste `https://www.youtube.com/watch?v=zm6h9LHSGVw` into Devpost) · [Narrated MP4 download](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
 | Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The next crew opens Harbor Light’s brief to see its approved findings and the sources behind them. |
 | Screenshot 2 | [Why CS-07 is related](img/related-path-phone.png) | Two ships have separate Navcon M7 consoles. The shared model connects Coral Spire’s approved finding to Harbor Light. |
 | Screenshot 3 | [Review queue](img/review-queue-desktop.png) | The reviewer sees the proposed wording, the advice it would replace and the evidence before deciding. |

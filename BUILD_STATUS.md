@@ -14,7 +14,7 @@ Prepared December 10, 2026. The source is the Switchboard field-trial build, app
 
 These are the judging weights. The organizers award the scores. [Judging criteria and entry requirements](https://relate.devpost.com/rules)
 
-**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Emma, the stock British English voice from Kokoro-82M v1.0, explains each step. The demo is also on YouTube at https://youtu.be/fa5RrHKLXfM. I make the final Devpost submission myself. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [YouTube demo](https://youtu.be/fa5RrHKLXfM)
+**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Emma, the stock British English voice from Kokoro-82M v1.0, explains each step. The demo is also on YouTube at https://www.youtube.com/watch?v=zm6h9LHSGVw. I make the final Devpost submission myself. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [YouTube demo](https://www.youtube.com/watch?v=zm6h9LHSGVw)
 
 ## Switchboard field-trial candidate · December 9, 2026
 

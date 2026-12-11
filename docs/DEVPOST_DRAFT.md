@@ -19,7 +19,7 @@ Use the [project thumbnail](img/devpost-thumbnail.png). The diagram shows why Co
 | Devpost field | Link |
 |---|---|
 | Code repository / Try it out | [DeckLog Relate on GitHub](https://github.com/adamt008-dev/decklog-relate) |
-| Video demo link | [Earlier caption-only YouTube cut](https://www.youtube.com/watch?v=fa5RrHKLXfM). Replace this URL with the narrated YouTube upload before submitting. [Download the narrated film](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) |
+| Video demo link | [Watch Emma’s narrated demo on YouTube](https://www.youtube.com/watch?v=zm6h9LHSGVw). [Download the narrated film](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) |
 
 ## Project story
 
@@ -65,7 +65,7 @@ Relate (relate-db), Cypher, Python, FastAPI, Uvicorn, ReportLab, Pillow, JavaScr
 
 | Field | Asset | Caption or description |
 |---|---|---|
-| Video | [Narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Earlier caption-only cut on YouTube](https://www.youtube.com/watch?v=fa5RrHKLXfM) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
+| Video | [Narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Watch Emma’s narrated demo on YouTube](https://www.youtube.com/watch?v=zm6h9LHSGVw) | **DeckLog Relate — An offline field visit becomes a cited brief.** Follow Rosa aboard Harbor Light, see what Ines receives when the visit syncs, and trace the approved PDF back to its source. |
 | Screenshot 1 | [Harbor Light Mission Brief](img/harbor-light-brief-phone.png) | The next crew opens Harbor Light’s brief to see its approved findings and the sources behind them. |
 | Screenshot 2 | [Why CS-07 is related](img/related-path-phone.png) | Two ships have separate Navcon M7 consoles. The shared model connects Coral Spire’s approved finding to Harbor Light. |
 | Screenshot 3 | [Review queue](img/review-queue-desktop.png) | The reviewer sees the proposed wording, the advice it would replace and the evidence before deciding. |

@@ -4,7 +4,7 @@ Field technicians on ships and cell sites learn things that the next crew needs:
 
 The key query: Harbor Light has a bridge console of model Navcon M7. Coral Spire has the same model, and an approved finding there cites note **CS-07**. Harbor Light's brief shows CS-07 as a *related observation from MV Coral Spire*. Silver Tern also mentions "chart sync", but on an older Navcon M5, so there is no graph path and it does not inherit that conclusion. The same design links cell sites: Alder Ridge sees Pine Crossing's **PC-03** through the shared TeleView T4 display.
 
-**Start here.** Watch the technician lose signal, save her work, choose what to share, and hand the next crew a cited brief. Then follow source CS-07 yourself using the steps below. [Download the 74-second narrated demo with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Watch Emma’s narrated demo on YouTube](https://www.youtube.com/watch?v=zm6h9LHSGVw) · [Run the app](#run-the-app) · [Sample Harbor Light brief](demo/sample-brief-harbor-light.pdf)
+**Start here.** Watch the technician lose signal, save her work, choose what to share, and hand the next crew a cited brief. Then follow source CS-07 yourself using the steps below. [Download the 74-second narrated demo with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Watch the demo narrated with Adam’s voice clone](https://www.youtube.com/watch?v=6eqXNOyR47o) · [Run the app](#run-the-app) · [Sample Harbor Light brief](demo/sample-brief-harbor-light.pdf)
 
 ## How Relate powers this
 

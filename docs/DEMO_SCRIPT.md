@@ -2,7 +2,7 @@
 
 The 74-second film follows Rosa’s offline visit aboard Harbor Light, Ines’s review and the brief the next crew takes aboard. The browser used a disposable copy of the synthetic store. The PDF came from that visit and was checked for both HL-10 and CS-07. [Download the narrated film with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4)
 
-We generated the narration locally with Kokoro-82M v1.0 and its stock British English voice, Emma (`bf_emma`). The captions follow the spoken lines. [Kokoro model card](https://huggingface.co/hexgrad/Kokoro-82M) · [Voice catalogue](https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md)
+Adam generated the narration in HeyGen Creative Studio using a clone of his own voice. The captions follow the new recording.
 
 | Scene start | Narration |
 |---|---|

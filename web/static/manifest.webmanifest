@@ -1,0 +1,3 @@
+{"name": "DeckLog Relate", "short_name": "DeckLog", "start_url": "/", "display": "standalone",
+ "background_color": "#171D22", "theme_color": "#171D22",
+ "icons": [{"src": "/static/icon.svg", "sizes": "any", "type": "image/svg+xml"}]}

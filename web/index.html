@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171d22">
+  <title>DeckLog Relate</title>
+  <link rel="stylesheet" href="/static/styles.css">
+  <link rel="manifest" href="/static/manifest.webmanifest">
+  <link rel="icon" href="/static/icon.svg" type="image/svg+xml">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="bar" id="bar">
+    <a class="brand" href="#/" aria-label="DeckLog Relate home"><svg class="icon brand-icon" aria-hidden="true" focusable="false"><use href="/static/switchboard.svg#switchboard"></use></svg><span class="brand-wordmark">DeckLog <span>Relate</span></span></a>
+    <div class="bar-right">
+      <span id="net" class="chip" role="status" aria-live="polite"></span>
+      <a id="outbox-chip" class="chip" href="#/outbox" hidden></a>
+      <button id="who" class="who" type="button" hidden></button>
+    </div>
+  </header>
+  <div id="banner" class="banner" role="alert" hidden></div>
+  <div id="notice" role="status"></div>
+  <main id="main" tabindex="-1"></main>
+  <footer class="foot">Synthetic demo data only. Relate-powered field knowledge.</footer>
+  <script type="module" src="/static/app.js"></script>
+</body>
+</html>

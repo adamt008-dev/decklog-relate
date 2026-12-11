@@ -14,7 +14,7 @@ Prepared December 10, 2026. The source is the Switchboard field-trial build, app
 
 These are the judging weights. The organizers award the scores. [Judging criteria and entry requirements](https://relate.devpost.com/rules)
 
-**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Emma, the stock British English voice from Kokoro-82M v1.0, explains each step. The earlier caption-only cut remains on YouTube as an unlisted, embeddable video. Adam retains final Devpost submission. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Earlier YouTube cut](https://www.youtube.com/watch?v=fa5RrHKLXfM)
+**Publication, December 11, 2026.** The public GitHub repository has the required `relate` topic. The repository hosts the narrated film. Emma, the stock British English voice from Kokoro-82M v1.0, explains each step. The demo is also on YouTube at https://youtu.be/fa5RrHKLXfM. I make the final Devpost submission myself. [Repository](https://github.com/adamt008-dev/decklog-relate) · [Narrated MP4](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [YouTube demo](https://youtu.be/fa5RrHKLXfM)
 
 ## Switchboard field-trial candidate · December 9, 2026
 
@@ -34,62 +34,19 @@ The full test command was `.venv\Scripts\python -m pytest -q -ra --tb=short`. Th
 
 The December 10 field trial covers real camera and microphone hardware, gloves and glare, the handset keyboard, whether Rosa can predict the shared content, and whether a fresh reader can trace the printed citation.
 
-## Earlier builds
-
-Last updated 2026-12-09 (Eastern). Branch `codex/decklog-relate`.
-
-**Last working commit:** see `git log -1`; the commit that added this file is the verified build. All checks below passed on it.
-
 ## Exact commands
 
 ```powershell
-.\setup.ps1 -Dev                                   # venv + pinned deps (39 s from a clean clone)
-.venv\Scripts\python -m pytest -q                  # 89 passed (includes real-browser E2E in Edge)
+.\setup.ps1 -Dev                                   # venv + pinned dependencies
+.venv\Scripts\python -m pytest -rs -q             # full suite, including real-browser cases in Edge or Chrome
 .venv\Scripts\python eval\run_answer_key.py        # 20/20, writes eval\RESULTS.md
 .venv\Scripts\python -m decklog.cli inspect        # prints the graph proof queries
 .\run.ps1                                          # http://127.0.0.1:8000
 ```
 
-## Verified
+On macOS or Linux use `.venv/bin/python` in place of `.venv\Scripts\python` (see the README).
 
-| Check | Result |
-|---|---|
-| Handoff seed check (reopen; 5 ships / 5 sites; 11 locations, 31 visits, 75 captures, 65 sources, 65 findings) | pass, kept as `test_seed_is_idempotent_and_reopens` |
-| Harbor Light brief: CS-07 via Navcon M7, CS-02 excluded, one-page PDF, edge removal keeps local history | pass |
-| Alder Ridge brief: PC-03 via TeleView T4, CB-02 (T2) excluded, edge removal | pass |
-| API: sessions, stale tab, idempotent visit/capture retries, parent-first, private captures, blank share, exactly-once approval, two reviewers, stale revision, withdrawal, rejection, audio deletion, cross-workspace isolation, media and PDF permissions | 10 tests pass |
-| Browser E2E (Edge, 390 px): offline reload, offline visit + note + photo, reconnect, full duplicate replay, account switch with queued item, wrap-up, approve with edit, reject, report approval, coworker view, sign-out hides cached brief | pass |
-| 20-case answer key | 20/20 |
-| Clean clone: `setup.ps1 -Dev` on Python 3.14.0, full test suite, answer key, `run.ps1`, documented demo path driven through the UI | pass |
-| Main checkout on Python 3.12.15 | pass |
+## Pending
 
-## Not verified / pending
-
-* Physical Android handset: camera capture, microphone permission, airplane-mode reload (steps in README).
-* Real microphone recording (MediaRecorder) was not exercised; the voice upload and deletion paths are tested at the API level with a synthetic blob.
-* Optional transcription: not implemented; typed transcript is the documented fallback.
-
-## Next unfinished item
-
-Physical phone check by Adam, then recording and submission (see docs/DEVPOST_DRAFT.md checklist).
-
-## Review fixes (branch `claude/relate-review-fixes`, 2026-12-09)
-
-Applied after a six-reviewer comparison against the original DeckLog. `pytest -q` gives 28 passed (the original 18 plus 10 regressions in `tests/test_review_fixes.py`); answer key 20/20.
-
-* Server: reviewer-edited wording replaces the published source text (original kept as `submitted_text` for author and reviewers); `/api/path` refuses superseded findings; a second correction of the same finding gets 409 `target_superseded`; shared media on an approved source cannot be deleted; no new shares after the visit report is approved; malformed bodies and timestamps get 400; uploads are size-capped before parsing and photos are verified as real images; PDF falls back to no photo.
-* Client: background sync no longer re-renders over unsaved input; blocked queue items can be retried or discarded; queued sends carry the owning user; offline sign-out is refused with a message; offline "Delete recording" is queued; cached views survive 5xx and captive portals; 44 px tap targets; push-to-talk release race.
-* Packaging: dev dependencies pinned, Python version check in `setup.ps1`, README shows the Relate query and path screenshot.
-
-## Open issues closed (same branch, 2026-12-09 evening)
-
-`pytest -q` gives 89 passed, 0 skipped; answer key 20/20.
-
-* Sign-in: scrypt passwords, lockout per client address and user, a per-address cap, an account-wide progressive delay, IPv6 /64 bucketing, optional `DECKLOG_TRUSTED_PROXIES`, hashed 14-day sessions, `python -m decklog.cli set-password <user_id>`. `run.ps1` starts demo mode, which lists the synthetic personas and shows the shared demo password from `demo/demo-credentials.json`; `run.ps1 -NoDemoLogin` is the normal mode (no user listing, operator-set passwords only, refuses to start if the demo password is still in `data/credentials.json`).
-* Workflow: issue list limited to the location kind; visits with nothing published are hidden from other people and the owner can discard them; a withdrawn or rejected share can be shared again; a share after report approval proposes report v2 (v1 stays official until v2 is approved; an emptied v2 is removed).
-* Client: wrap-up and visit screens work from any device; share-again and discard-visit actions; wrap-up cards with a share switch and a "Sharing N of M" bar; two-column reviewer layout at 900 px and wider; photo button, inline visit purpose, toast position, contrast.
-* Browser tests now cover outbox discard, queued recording delete, push-to-talk (fake microphone), wrap-up on a second device, share again, discard visit, and layout at 390 px and 1280 px.
-
-Still needs a physical phone: real camera and file picker, real microphone and hold gesture, on-screen keyboard over the wrap-up bar, safe-area insets, airplane-mode reload.
-
-Not done: sign-in has no password-reset or account-creation screen (operator command only), and rate limits are in memory, so they reset on restart. Known residual: limiter state for made-up user ids is evictable while real accounts' state is protected, so an attacker with hundreds of addresses could flush it and, in theory, tell real ids from made-up ones by lock lifetime; the per-address cap (20 failures per 5 minutes) is what makes this expensive.
+* Physical Android handset: real camera and file picker, real microphone and hold gesture, on-screen keyboard over the wrap-up bar, safe-area insets, airplane-mode reload. Desktop Edge was tested with offline emulation and a simulated microphone. Steps are in the [README phone check](README.md#phone-check-android-over-usb-no-public-hosting).
+* Not built: background sync while the browser is closed, password reset or self-service account creation (operator command only). Sign-in rate limits are in memory and reset on restart.

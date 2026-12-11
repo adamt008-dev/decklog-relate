@@ -141,7 +141,7 @@ def _story(b: dict, st: dict, limits: tuple[int, int, int], photo_path, base_url
     return out
 
 
-def render(brief: dict, photo_path: str | None = None, base_url: str = "http://localhost:8000",
+def render(brief: dict, photo_path: str | None = None, base_url: str = "http://127.0.0.1:8000",
            viewer: str = "") -> tuple[bytes, dict]:
     """Return (pdf bytes, info) where info records which limits produced one page."""
     attempts = [(1.0, (6, 4, 3)), (0.95, (5, 3, 3)), (0.9, (4, 3, 2)), (0.85, (3, 2, 2)), (0.8, (2, 2, 1))]

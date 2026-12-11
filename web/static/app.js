@@ -603,7 +603,16 @@ async function viewSource(sid, from) {
       const p = await api(`/api/path?loc=${encodeURIComponent(from)}&sid=${encodeURIComponent(sid)}`);
       path = p.paths.length ? h`<div class="card related-card"><h2 style="margin-top:0">Why this is related (live Relate path)</h2>
         ${p.plain.map((t) => `<p>${esc(t)}</p>`).join("")}
-        ${p.paths.map((r) => h`<div class="path">${r.ids.map((id, i) => h`<span class="node">${esc(id)}</span>${i < r.rels.length ? `<span class="edge">-[:${esc(r.rels[i])}]-${i >= 1 ? "" : ""}</span>` : ""}`).join("")}<span class="edge">&lt;-[:CONCERNS]-</span><span class="node">${esc(r.fid)}</span><span class="edge">-[:EVIDENCED_BY]-&gt;</span><span class="node">${esc(r.sid)}</span></div>`).join("")}</div>`
+        ${p.paths.map((r) => {
+          // The traversal runs out from this location to the shared model and back in to the other one:
+          // the first half of the edges point forward, the second half point back toward the model.
+          const half = r.rels.length / 2;
+          const edge = (rel, fwd) => `<span class="edge">${fwd ? "" : "&lt;"}-[:${esc(rel)}]-${fwd ? "&gt;" : ""}</span>`;
+          const node = (id) => `<span class="node">${esc(id)}</span>`;
+          return h`<div class="path" aria-label="Equipment path">${r.ids.map((id, i) => node(id) + (i < r.rels.length ? edge(r.rels[i], i < half) : "")).join("")}</div>
+            <div class="path" aria-label="Finding and evidence">${node(r.fid)}${edge("CONCERNS", true)}${node(r.other_equipment_id)}</div>
+            <div class="path" aria-label="Finding and evidence">${node(r.fid)}${edge("EVIDENCED_BY", true)}${node(r.sid)}</div>`;
+        }).join("")}</div>`
         : `<div class="card"><p class="empty">No shared-model path connects this source to that location.</p></div>`;
     } catch (e) { path = ""; }
   }

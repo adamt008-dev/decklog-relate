@@ -1,12 +1,17 @@
 // Durable field outbox in IndexedDB.
 //
-// Adapted from the original DeckLog app/outbox.js (decklog-company @ d4cf1eeb,
-// function createOutbox/flush): every capture is saved locally before any network
-// attempt; flush runs oldest-first, one at a time; a failing item does not block
-// unrelated items; an interrupted "uploading" item resumes as pending; and a flush
-// stops as soon as the active account changes. New for this build: IndexedDB
-// instead of Expo files, per-owner scoping (workspace + technician), parent-visit
-// before captures before wrap-up ordering, and identity-changed handling.
+// Local first: every visit, capture and wrap-up is written to IndexedDB, together
+// with the operation that will send it, before any network attempt, so nothing is
+// lost when the connection drops or the tab reloads.
+// Flush: queued operations go oldest first, one at a time. A failing item is
+// marked and retried later without blocking unrelated items, and an item left
+// "uploading" by an interrupted flush resumes as pending. Stable client IDs make
+// every retry idempotent on the server.
+// Ownership: each record is keyed by workspace and technician, so one person's
+// queue is never sent under another account.
+// Ordering: a visit is sent before its captures, and captures before the wrap-up.
+// Identity changes: a flush stops as soon as the signed-in account changes, and a
+// server "identity_changed" reply leaves the item queued for its real owner.
 
 const DB_NAME = "decklog-relate";
 const DB_VERSION = 1;

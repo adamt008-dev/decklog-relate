@@ -51,8 +51,8 @@ with tempfile.TemporaryDirectory() as d:
         pg.screenshot(path=str(OUT / "home-phone.png"))
         pg.click("text=MV Harbor Light"); pg.wait_for_selector("text=Related observations elsewhere"); pg.wait_for_timeout(400)
         pg.screenshot(path=str(OUT / "harbor-light-brief-phone.png"))
-        pg.goto(base + "/#/source/CS-07?from=loc-harbor-light"); pg.wait_for_selector("text=Why this is related")
-        pg.screenshot(path=str(OUT / "related-path-phone.png"))
+        pg.goto(base + "/#/source/CS-07?from=loc-harbor-light"); pg.wait_for_selector(".related-card .path"); pg.wait_for_timeout(300)
+        pg.screenshot(path=str(OUT / "related-path-phone.png"), full_page=True)  # the whole path card, not just the first screen
         pg.goto(base + "/#/loc/loc-alder-ridge"); pg.wait_for_selector("text=PC-03"); pg.wait_for_timeout(300)
         pg.screenshot(path=str(OUT / "alder-ridge-brief-phone.png"))
         desk = b.new_context(viewport={"width": 1280, "height": 900}, device_scale_factor=1, service_workers="block")

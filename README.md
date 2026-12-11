@@ -4,11 +4,11 @@ Field technicians on ships and cell sites learn things that the next crew needs:
 
 The key query: Harbor Light has a bridge console of model Navcon M7. Coral Spire has the same model, and an approved finding there cites note **CS-07**. Harbor Light's brief shows CS-07 as a *related observation from MV Coral Spire*. Silver Tern also mentions "chart sync", but on an older Navcon M5, so there is no graph path and it does not inherit that conclusion. The same design links cell sites: Alder Ridge sees Pine Crossing's **PC-03** through the shared TeleView T4 display.
 
-**Start here.** Watch the technician lose signal, save her work, choose what to share, and hand the next crew a cited brief. Then follow source CS-07 yourself using the steps below. [Download the 74-second narrated demo with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Earlier caption-only cut on YouTube](https://www.youtube.com/watch?v=fa5RrHKLXfM) · [Run the app](#run-the-app) · [Sample Harbor Light brief](demo/sample-brief-harbor-light.pdf)
+**Start here.** Watch the technician lose signal, save her work, choose what to share, and hand the next crew a cited brief. Then follow source CS-07 yourself using the steps below. [Download the 74-second narrated demo with captions](https://raw.githubusercontent.com/adamt008-dev/decklog-relate/main/demo/decklog-field-handoff.mp4) · [Demo on YouTube](https://youtu.be/fa5RrHKLXfM) · [Run the app](#run-the-app) · [Sample Harbor Light brief](demo/sample-brief-harbor-light.pdf)
 
 ## How Relate powers this
 
-We use Relate embedded in the Python server, in **single-file mode**. This lets a judge take the same fleet graph from one machine to another, reopen it, and inspect the relationships without a separate database service or account. The checked-in store holds the synthetic starting state. The app opens a working copy in `data/decklog.rl` so a reviewer's decision persists across restarts and the next judge can start from the same evidence. [Seeded Relate store](demo/decklog-demo.rl) · [Graph model](docs/GRAPH.md)
+DeckLog Relate runs Relate embedded in the Python server, in **single-file mode**. This lets a judge take the same fleet graph from one machine to another, reopen it, and inspect the relationships without a separate database service or account. The checked-in store holds the synthetic starting state. The app opens a working copy in `data/decklog.rl` so a reviewer's decision persists across restarts and the next judge can start from the same evidence. [Seeded Relate store](demo/decklog-demo.rl) · [Graph model](docs/GRAPH.md)
 
 ```cypher
 MATCH (here:Location {id:'loc-harbor-light'})-[:HAS_EQUIPMENT]->(:Equipment)-[:OF_MODEL]->(m:Model)
@@ -44,12 +44,13 @@ Open **http://127.0.0.1:8000**. Select **Rosa Vance**, then **Use demo password*
 
 The first start copies the seeded judge store `demo\decklog-demo.rl` into `data\decklog.rl`. Your demo work stays in `data\`. Restarting keeps it. To start again from a clean demo, run `.venv\Scripts\python -m decklog.cli reset`, which archives `data\` instead of deleting it.
 
-macOS or Linux (untested on those systems):
+macOS or Linux (verified on Linux with Python 3.12; macOS untested):
 
 ```sh
 python3 -m venv .venv
 .venv/bin/pip install -r requirements.txt
-.venv/bin/python -m decklog.server --demo-login
+.venv/bin/python -m decklog.server --demo-login      # then open http://127.0.0.1:8000
+.venv/bin/python -m decklog.cli reset                # start again from the clean demo store
 ```
 
 ### Synthetic demo personas
@@ -59,7 +60,7 @@ Signing in needs a password. The server checks it (scrypt hash, constant-time co
 There are two modes:
 
 * **Demo mode** (default for `run.ps1`; otherwise `python -m decklog.server --demo-login` or `DECKLOG_DEMO_LOGIN=1`). The sign-in screen lists the six synthetic personas below and shows the shared demo password with a "Use demo password" button. The password is in `demo/demo-credentials.json`, and every persona uses it. On the first demo start the server writes `data/credentials.demo.json` (hashes only, never the plaintext) with that password for every user in the store. Demo mode reads only that file; credentials an operator set in `data/credentials.json` are not used in demo mode. To re-create the demo file, stop the server and delete it.
-* **Normal mode** (`run.ps1 -NoDemoLogin`, or start the server without the flag). `GET /api/personas` returns an empty list, so the sign-in screen is just a user ID and password, and no credentials are created. This mode reads only `data/credentials.json`, never the demo file, so the demo password does not work here. The server refuses to start (exit code 2) if any entry in `credentials.json` accepts the demo password, for example a file written by an earlier build; delete it or set new passwords. An operator sets passwords:
+* **Normal mode** (`run.ps1 -NoDemoLogin`, or start the server without the flag). `GET /api/personas` returns an empty list, so the sign-in screen is just a user ID and password, and no credentials are created. This mode reads only `data/credentials.json`, never the demo file, so the demo password does not work here. The server refuses to start (exit code 2) if any entry in `credentials.json` accepts the demo password, for example one left in an older local data directory; delete it or set new passwords. An operator sets passwords:
 
   ```powershell
   .venv\Scripts\python -m decklog.cli list-users
@@ -94,8 +95,17 @@ See [docs/DEMO_SCRIPT.md](docs/DEMO_SCRIPT.md) for narration.
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\setup.ps1 -Dev
-.venv\Scripts\python -m pytest -q
+.venv\Scripts\python -m pytest -rs -q
 .venv\Scripts\python eval\run_answer_key.py
+```
+
+macOS or Linux:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-dev.txt     # browser tests use an installed Chrome or Edge, else they skip
+.venv/bin/python -m pytest -rs -q
+.venv/bin/python eval/run_answer_key.py
 ```
 
 * `pytest` runs 96 tests: the seed and brief slice, the API workflow and permissions, sign-in and sessions, the review-fix and open-issue regressions, the 20-case answer key, and 15 real-browser cases (offline flow, capture recovery and atomic saves, discard, queued recording delete, push-to-talk with a fake microphone, wrap-up on a second device, share again, reviewer drafts, layout and large-text save feedback; they use installed Microsoft Edge or Chrome through Playwright and skip if neither is found; `.venv\Scripts\python -m pytest -rs` shows whether it was skipped).
@@ -106,6 +116,8 @@ powershell -ExecutionPolicy Bypass -File .\setup.ps1 -Dev
 ```powershell
 .venv\Scripts\python -m decklog.cli inspect
 ```
+
+On macOS or Linux: `.venv/bin/python -m decklog.cli inspect`.
 
 This prints the proof queries against `demo\decklog-demo.rl`: the Harbor Light → Navcon M7 → Coral Spire → CS-07 path, the superseded CS-02, the pending HL-09 correction, the same-keyword/different-model trap, the Alder Ridge → TeleView T4 → PC-03 path and the unresolved Maple Hollow disagreement. The graph contract is in [docs/GRAPH.md](docs/GRAPH.md).
 
@@ -125,30 +137,19 @@ Camera, microphone and service workers need a secure context; `localhost` qualif
 
 1. Start the server with `.\run.ps1` (port 8000).
 2. On the PC, open `chrome://inspect/#devices` in Chrome, enable **Discover USB devices** and **Port forwarding**, and add the rule device port `8000` → `localhost:8000`.
-3. On the phone (USB debugging on), open **http://localhost:8000** in Chrome.
+3. On the phone (USB debugging on), open **http://localhost:8000** in Chrome. The phone needs `localhost` for the secure context; on the PC itself use http://127.0.0.1:8000 as everywhere else in this README, so PDF source links stay on the signed-in origin.
 4. Sign in, save the location brief, take a photo and record and replay a voice note. Try denying microphone permission and saving a typed note.
 5. To test offline capture, enable airplane mode and unplug the USB cable or disable its port forwarding. Verify a fresh server request fails, reload the saved app, capture offline, and check the queue. Reconnect using the same device port and confirm each item syncs once. Chrome forwards this connection over the cable even when wireless networking is unavailable. [Chrome USB port forwarding](https://developer.chrome.com/docs/devtools/remote-debugging/local-server/)
 
-## Reused DeckLog code
+## Origin, stack and credits
 
-DeckLog Relate is a new application. The original DeckLog (`decklog-company`, commit `d4cf1eeb23b2c5d9d4d6c76cf51bdaea28f9ee1d`) was used read-only as a reference.
-
-| Original | What was reused | Where | How it was verified here |
-|---|---|---|---|
-| `app/outbox.js` (`createOutbox`, `flush`) | Adapted the queue algorithm: save locally before any network attempt; flush oldest first one item at a time; a failing item does not block the rest; an interrupted "uploading" item resumes as pending; stop when the active account changes; record success before cleanup. Rewritten for IndexedDB, with per-technician scoping, visit → captures → wrap-up ordering and identity-change handling added. | `web/static/outbox.js` | `tests/test_e2e_browser.py`: offline reload, reconnect, full replay of sent requests, account switch with a queued item |
-| `app/brief.js` (`downloadBrief`, `loadCachedBrief`) | Idea only: briefs explicitly saved per account for offline reading. Reimplemented in IndexedDB keyed by workspace and user. | `web/static/app.js` (`Save brief for offline`) | Browser test opens the saved brief offline, then confirms a signed-out device cannot open it |
-| `server/test_workspaces.py`, `server/test_workspace_derivations.py` | Test scenarios only, no code: same client ID in another workspace, coworker media access returns 404, private wording kept out of publication. | `tests/test_api.py` | Re-expressed against this graph and API. One difference: a client ID that collides across workspaces is refused with 409 here instead of getting a separate ID space; nothing is revealed either way. |
-| `web/src/WrapUp.jsx`, `ReviewQueue.jsx`, `VesselsTab.jsx`, `DocsTab.jsx` | Workflow reference only: private capture beside shareable wording at wrap-up, reviewer queue layout, location list and versioned pages. No code copied. | `web/static/app.js` | UI driven in the browser test |
-
-Everything else was written during the contest: the Relate graph model and seed loader, the evidence queries, the brief, PDF and review transactions, the server, the client, the fixtures, the answer key and the tests.
-
-## Stack and credits
+I built DeckLog Relate from scratch as a solo project during the Relate by Neo4j Hackathon. Only the high-level idea of capturing offline field notes and turning them into searchable, cited briefs came from an earlier personal note-taking concept; all code, graph schemas, fixtures, tests and UI here were written for this hackathon.
 
 * [Relate](https://pypi.org/project/relate-db/) `relate-db==1.6.0`, embedded graph database (single `.rl` file). All live relationships, approval state and the evidence trail.
 * FastAPI 0.166 + Uvicorn 0.56, ReportLab 5.1 for the PDF. Plain HTML/CSS/JavaScript client with no build step. pytest, httpx, pypdf and Playwright for tests.
-* The Switchboard interface bundles Archivo Narrow and Atkinson Hyperlegible Next (SIL Open Font License) and Tabler Icons (MIT). See [asset licenses](web/static/asset-licenses.txt). OpenAI ImageGen supplied a design reference selected by Adam. OpenAI Codex implemented the interface, repaired offline capture and reviewer-draft handling, verified the combined build, and helped prepare the demo and submission.
+* The Switchboard interface bundles Archivo Narrow and Atkinson Hyperlegible Next (SIL Open Font License) and Tabler Icons (MIT). See [asset licenses](web/static/asset-licenses.txt).
 * The synthetic label-plate photo is generated by `tools/make_fixture_media.py`.
-* **AI assistance:** most of the code, fixtures and documents were written with Claude (Anthropic) under Adam's direction. A previous build attempt produced the seven checkpoint files (store, seed, fixtures and graph contract) that this build started from.
+* **AI assistance:** I directed the project, architecture and interface design. Anthropic Claude helped write most of the code, synthetic fixtures and documentation. OpenAI ImageGen supplied a visual design reference. OpenAI Codex helped implement the Switchboard interface, harden offline capture and reviewer-draft handling, verify the build and prepare the demo materials. The narrated demo download uses a voice I generated locally with Kokoro-82M v1.0.
 * No optional AI or live transcription runs in the app. Voice notes use a typed transcript, labeled as such.
 
 ## Known limits

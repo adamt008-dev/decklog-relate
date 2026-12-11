@@ -220,6 +220,16 @@ def test_field_to_reviewer_to_brief_through_the_ui(server, tmp_path):
         assert mctx.request.get(f"{base}/api/sources/{photo_sid}").status == 404
         mp.screenshot(path=str(tmp_path / "coworker.png"), full_page=True)
 
+        # 10a. The live path diagram shows the edges in their real directions.
+        mp.goto(base + "/#/source/CS-07?from=loc-harbor-light"); mp.wait_for_selector(".related-card .path")
+        paths = [t.replace("\n", "").replace(" ", "") for t in mp.locator(".related-card .path").all_inner_texts()]
+        assert paths == [
+            "loc-harbor-light-[:HAS_EQUIPMENT]->HL-CON-1-[:OF_MODEL]->m-navcon-m7"
+            "<-[:OF_MODEL]-CS-CON-1<-[:HAS_EQUIPMENT]-loc-coral-spire",
+            "f-CS-07-[:CONCERNS]->CS-CON-1",
+            "f-CS-07-[:EVIDENCED_BY]->CS-07",
+        ], paths
+
         # 10b. Signing out while offline must not pretend: the user stays signed in.
         page.goto(base + "/#/account"); page.wait_for_selector("#out")
         ctx.set_offline(True); page.click("#out")
